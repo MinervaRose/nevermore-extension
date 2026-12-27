@@ -1,4 +1,4 @@
-# Nevermore — WO-003 review build
+# Nevermore
 
 A small SillyTavern UI extension for literary correspondence. It does not read or store chat content, call a provider, or use a cloud service. There are no extension runtime dependencies, JavaScript timers, or polling loops.
 
@@ -48,7 +48,7 @@ WO-003 review screenshots at 375 × 812, 1024 × 768, 1366 × 768, and 1920 × 1
 
 ## Work-order records
 
-`docs/work-orders/` records the original requirements, later revisions, decisions, validation, and commit references for WO-001 through WO-003. Starting with WO-004, create its record before implementation and add the outcome after validation. WO-003 remains under visual review and is uncommitted.
+`docs/work-orders/` records the original requirements, later revisions, decisions, validation, and commit references for WO-001 through WO-003. Starting with WO-004, create its record before implementation and add the outcome after validation. WO-003 was approved and committed as `dd1e5be`.
 
 ## Tests
 
