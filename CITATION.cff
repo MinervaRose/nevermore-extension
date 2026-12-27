@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use or adapt Nevermore, please cite this project."
+title: "Nevermore: An Immersive Literary Correspondence Extension"
+type: software
+authors:
+  - name: "MinervaRose"
+repository-code: "https://github.com/MinervaRose/nevermore"
+version: "0.1.0"
+license: MIT
+keywords:
+  - local AI
+  - literary correspondence
+  - SillyTavern
+  - human-computer interaction
+  - AI-assisted development
+  - Codex
