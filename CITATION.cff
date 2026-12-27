@@ -4,7 +4,7 @@ title: "Nevermore: An Immersive Literary Correspondence Extension"
 type: software
 authors:
   - name: "MinervaRose"
-repository-code: "https://github.com/MinervaRose/nevermore"
+repository-code: "https://github.com/MinervaRose/nevermore-extension"
 version: "0.1.0"
 license: MIT
 keywords:
