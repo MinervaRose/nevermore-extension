@@ -4,4 +4,19 @@
         <input id="nevermore-appearance-toggle" type="checkbox">
         <span data-i18n="Nevermore appearance">Nevermore appearance</span>
     </label>
+    <fieldset class="nevermore-sound-controls" id="nevermore-sound-controls">
+        <legend data-i18n="Sound of correspondence">Sound of correspondence</legend>
+        <label for="nevermore-ambience-enabled"><input id="nevermore-ambience-enabled" data-sound="ambienceEnabled" type="checkbox"> <span data-i18n="Study ambience">Study ambience</span></label>
+        <label for="nevermore-ambience-volume"><span data-i18n="Ambience volume">Ambience volume</span> <output data-sound-output="ambienceVolume">20%</output></label>
+        <input id="nevermore-ambience-volume" data-sound="ambienceVolume" type="range" min="0" max="100" value="20">
+        <label for="nevermore-arrival-enabled"><input id="nevermore-arrival-enabled" data-sound="arrivalEnabled" type="checkbox"> <span data-i18n="Letter arrival sound">Letter arrival sound</span></label>
+        <small data-i18n="Automatic arrival is unavailable in SillyTavern 1.20.1; use Preview arrival sound to hear it.">Automatic arrival is unavailable in SillyTavern 1.20.1; use Preview arrival sound to hear it.</small>
+        <label for="nevermore-arrival-volume"><span data-i18n="Arrival volume">Arrival volume</span> <output data-sound-output="arrivalVolume">35%</output></label>
+        <input id="nevermore-arrival-volume" data-sound="arrivalVolume" type="range" min="0" max="100" value="35">
+        <div class="nevermore-sound-actions">
+            <button type="button" data-sound="muted" aria-pressed="false" data-i18n="Mute all sounds">Mute all sounds</button>
+            <button type="button" data-sound-preview data-i18n="Preview arrival sound">Preview arrival sound</button>
+        </div>
+        <small data-sound-status role="status" aria-live="polite"></small>
+    </fieldset>
 </div>

@@ -15,6 +15,24 @@
                 <h1>Nevermore</h1>
                 <label><input id="preview-appearance" type="checkbox" checked> Appearance</label>
             </div>
+            <details class="preview-sound">
+                <summary>Sound of correspondence</summary>
+                <fieldset class="nevermore-sound-controls" id="preview-sound-controls">
+                    <legend>Optional local audio</legend>
+                    <label for="preview-ambience-enabled"><input id="preview-ambience-enabled" data-sound="ambienceEnabled" type="checkbox"> Study ambience</label>
+                    <label for="preview-ambience-volume">Ambience volume <output data-sound-output="ambienceVolume">20%</output></label>
+                    <input id="preview-ambience-volume" data-sound="ambienceVolume" type="range" min="0" max="100" value="20">
+                    <label for="preview-arrival-enabled"><input id="preview-arrival-enabled" data-sound="arrivalEnabled" type="checkbox"> Letter arrival sound</label>
+                    <small>Complete simulates a confirmed success; SillyTavern 1.20.1 cannot confirm it.</small>
+                    <label for="preview-arrival-volume">Arrival volume <output data-sound-output="arrivalVolume">35%</output></label>
+                    <input id="preview-arrival-volume" data-sound="arrivalVolume" type="range" min="0" max="100" value="35">
+                    <div class="nevermore-sound-actions">
+                        <button type="button" data-sound="muted" aria-pressed="false">Mute all sounds</button>
+                        <button type="button" data-sound-preview>Preview arrival sound</button>
+                    </div>
+                    <small data-sound-status role="status" aria-live="polite"></small>
+                </fieldset>
+            </details>
             <details class="preview-tests">
                 <summary>Simulated generation controls</summary>
                 <div class="controls" aria-label="Simulated generation events">

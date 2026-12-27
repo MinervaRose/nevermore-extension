@@ -1,7 +1,10 @@
 import { connectIndicator } from './lifecycle.js';
+import { bindSoundControls, createSoundController, createSoundElements, DEFAULT_SOUND_PREFERENCES } from './sound.js';
 
 let disconnect = null;
 let toggle = null;
+let soundController = null;
+let soundUi = null;
 const SETTINGS_KEY = 'nevermore';
 
 function setAppearance(enabled) {
@@ -34,6 +37,27 @@ export async function onActivate() {
         setAppearance(toggle.checked);
         toggle.addEventListener('change', onAppearanceChange);
     }
+    const soundRoot = document.getElementById('nevermore-sound-controls');
+    if (soundRoot) {
+        const { ambience, arrival } = createSoundElements();
+        soundController = createSoundController({
+            eventSource, eventTypes, ambience, arrival,
+            preferences: extensionSettings[SETTINGS_KEY]?.sound,
+            onStatus: message => soundUi?.showStatus(message),
+        });
+        soundUi = bindSoundControls(soundRoot, soundController, saveSoundPreferences);
+        globalThis.window?.addEventListener('pagehide', onPageHide);
+    }
+}
+
+function saveSoundPreferences(sound) {
+    const { extensionSettings, saveSettingsDebounced } = SillyTavern.getContext();
+    extensionSettings[SETTINGS_KEY] = { ...extensionSettings[SETTINGS_KEY], sound };
+    saveSettingsDebounced();
+}
+
+function onPageHide() {
+    soundController?.stopForPageHide();
 }
 
 function onAppearanceChange(event) {
@@ -50,6 +74,11 @@ export function onDisable() {
     disconnect = null;
     toggle?.removeEventListener('change', onAppearanceChange);
     toggle = null;
+    globalThis.window?.removeEventListener('pagehide', onPageHide);
+    soundUi?.dispose();
+    soundUi = null;
+    soundController?.dispose();
+    soundController = null;
     setAppearance(false);
     document.getElementById('nevermore-waiting')?.remove();
     document.getElementById('nevermore-settings')?.remove();
@@ -61,5 +90,7 @@ export function onClean() {
     delete extensionSettings[SETTINGS_KEY];
     setAppearance(false);
     if (toggle) toggle.checked = false;
+    soundController?.updatePreferences(DEFAULT_SOUND_PREFERENCES);
+    soundUi?.render();
     saveSettingsDebounced();
 }

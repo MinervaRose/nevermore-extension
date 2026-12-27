@@ -28,9 +28,10 @@ body {
 .preview-title-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 h1 { margin: 0; color: #B89B5E; font-size: 1.5rem; font-weight: normal; letter-spacing: 0.06em; }
 label { white-space: nowrap; }
-.preview-tests { margin-top: 0.4rem; }
-.preview-tests summary { width: fit-content; color: #B89B5E; cursor: pointer; font-size: 0.85rem; }
-.preview-tests summary:focus-visible { outline: 2px solid #B89B5E; outline-offset: 2px; }
+.preview-tests, .preview-sound { margin-top: 0.4rem; }
+.preview-tests summary, .preview-sound summary { width: fit-content; color: #B89B5E; cursor: pointer; font-size: 0.85rem; }
+.preview-tests summary:focus-visible, .preview-sound summary:focus-visible { outline: 2px solid #B89B5E; outline-offset: 2px; }
+.preview-sound .nevermore-sound-controls { margin-bottom: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
 button {
     padding: 0.3rem 0.55rem;

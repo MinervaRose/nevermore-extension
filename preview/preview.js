@@ -1,4 +1,5 @@
 import { connectIndicator } from '../lifecycle.js';
+import { bindSoundControls, createSoundController, createSoundElements } from '../sound.js';
 
 const eventTypes = {
     GENERATION_AFTER_COMMANDS: 'generation-after-commands',
@@ -24,6 +25,20 @@ const eventSource = {
 const indicator = document.getElementById('nevermore-waiting');
 const state = document.getElementById('preview-state');
 connectIndicator(indicator, eventSource, eventTypes);
+
+const SOUND_STORAGE_KEY = 'nevermore-preview-sound';
+let savedSound = {};
+try { savedSound = JSON.parse(localStorage.getItem(SOUND_STORAGE_KEY) || '{}'); } catch { /* Local storage may be unavailable. */ }
+const { ambience, arrival } = createSoundElements();
+let soundUi;
+const soundController = createSoundController({
+    eventSource, eventTypes, ambience, arrival, preferences: savedSound,
+    onStatus: message => soundUi?.showStatus(message),
+});
+soundUi = bindSoundControls(document.getElementById('preview-sound-controls'), soundController, preferences => {
+    try { localStorage.setItem(SOUND_STORAGE_KEY, JSON.stringify(preferences)); } catch { /* Preview remains usable. */ }
+});
+window.addEventListener('pagehide', () => soundController.stopForPageHide());
 
 document.getElementById('preview-appearance').addEventListener('change', (event) => {
     document.body.classList.toggle('nevermore-appearance', event.currentTarget.checked);
@@ -51,6 +66,9 @@ document.querySelector('.controls').addEventListener('click', (event) => {
             eventSource.emit(eventTypes.STREAM_TOKEN_RECEIVED);
             break;
         case 'complete':
+            soundController.confirmSuccessfulReply();
+            eventSource.emit(eventTypes.GENERATION_ENDED);
+            break;
         case 'error':
             eventSource.emit(eventTypes.GENERATION_ENDED);
             break;

@@ -8,9 +8,12 @@ const files = new Map([
     ['/preview.js', ['preview/preview.js', 'text/javascript; charset=utf-8']],
     ['/preview.css', ['preview/preview.css', 'text/css; charset=utf-8']],
     ['/lifecycle.js', ['lifecycle.js', 'text/javascript; charset=utf-8']],
+    ['/sound.js', ['sound.js', 'text/javascript; charset=utf-8']],
     ['/style.css', ['style.css', 'text/css; charset=utf-8']],
     ['/assets/nevermore-study.webp', ['assets/nevermore-study.webp', 'image/webp']],
     ['/assets/nevermore-raven-192.webp', ['assets/nevermore-raven-192.webp', 'image/webp']],
+    ['/assets/nevermore-ambience.mp3', ['assets/nevermore-ambience.mp3', 'audio/mpeg']],
+    ['/assets/nevermore-arrival.mp3', ['assets/nevermore-arrival.mp3', 'audio/mpeg']],
 ]);
 
 http.createServer((request, response) => {
