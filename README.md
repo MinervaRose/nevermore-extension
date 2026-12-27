@@ -1,6 +1,6 @@
 # Nevermore
 
-A small SillyTavern UI extension for literary correspondence. It does not read or store chat content, call a provider, or use a cloud service. There are no extension runtime dependencies, JavaScript timers, or polling loops.
+A small SillyTavern UI extension for literary correspondence. It does not read or store chat content, call a provider, or use a cloud service. There are no extension runtime dependencies or polling loops. Short-lived timers run only while fading optional ambience in or out.
 
 ## Compatibility and placement
 
@@ -15,10 +15,11 @@ For Linux installation, copy the `Nevermore` folder into `SillyTavern/public/scr
 | `manifest.json` | Extension metadata and lifecycle hooks |
 | `index.js` | Loads the template and attaches the event listeners |
 | `indicator.html` | Waiting notice markup |
-| `settings.html` | Appearance opt-in control |
+| `settings.html` | Appearance and optional sound controls |
 | `style.css` | Scoped appearance and indicator styling |
-| `assets/` | Original AI-generated artwork and optimized WebP derivatives |
+| `assets/` | Supplied AI-generated artwork and MP3s, plus optimized WebP derivatives |
 | `lifecycle.js` | Shared event handling for SillyTavern and the preview |
+| `sound.js` | Local playback, volume fades, and sound control bindings |
 | `preview/` | Study background, local browser preview, and dependency-free server |
 | `tests/` | Node built-in test runner checks |
 
@@ -34,25 +35,33 @@ In SillyTavern's Extensions settings, enable **Nevermore appearance** to apply t
 
 The study is used by the opt-in appearance and the standalone preview. Both use `background-size: contain` on midnight charcoal, preserving the full study without distortion at different aspect ratios. The indicator uses the raven emblem with burgundy, antique gold, warm ivory, and a translucent charcoal panel. Styling uses local serif fonts, no blur, and no external assets.
 
+## Optional sound
+
+`assets/nevermore-ambience.mp3` (348,812 bytes) and `assets/nevermore-arrival.mp3` (19,916 bytes) are AI-generated audio supplied by the user for WO-004. They are served locally as MP3 files; no audio is fetched from another source. Both sound options are off by default. In Extensions settings, **Study ambience** and **Letter arrival sound** have independent volume sliders. **Mute all sounds** overrides both without changing their saved choices. **Preview arrival sound** plays the short cue on an explicit click, even when automatic arrival is off, unless muted.
+
+Sound preferences persist in `extensionSettings.nevermore.sound`; the standalone preview uses local browser storage. A saved ambience choice does not start playback on page load. Interact with a sound control to allow it to begin. Ambience loops at a default 20% volume and uses a short, ten-step fade only when starting or stopping. Disabling ambience fades it to silence and pauses it; disabling the extension or leaving the page stops both audio elements immediately. Playback failures leave the UI responsive and show a small status message. Volume values and mute state persist; no conversation content is involved.
+
+SillyTavern 1.20.1 does not provide a public event that reliably distinguishes a successful visible assistant reply from an error. `GENERATION_ENDED` can follow either, and streaming errors can also emit `MESSAGE_RECEIVED`. **Automatic letter-arrival playback is therefore suppressed in the real extension.** The setting is retained for a future reliable success signal, and the explicit preview button remains usable now. The standalone preview labels **Complete** as a simulated confirmed success and plays the cue once only when Letter arrival sound is enabled and unmuted. Stream token, Cancel, Error, dry run, quiet generation, chat switch, and duplicate end events do not trigger it. This preview behavior does not imply that success is detectable in SillyTavern 1.20.1.
+
 ## Open the standalone preview
 
 1. On the Windows development laptop, open PowerShell in this `Nevermore` folder.
 2. Run `node preview/server.cjs` (Node.js 20 or newer).
 3. Open **http://127.0.0.1:8765/** in a browser. Use **http://127.0.0.1:8765/?show** to start with the indicator visible.
-4. Inspect the fictional conversation and input. Expand **Simulated generation controls** to use **Start**, **Stream token**, **Complete**, **Cancel**, **Error**, **Switch chat**, **Dry run**, and **Quiet generation**. **Send** also simulates a start event; the × button dismisses the notice. The **Appearance** checkbox previews the opt-in.
+4. Inspect the fictional conversation and input. Expand **Sound of correspondence** to enable ambience, adjust both volumes, mute, and preview the arrival cue. Expand **Simulated generation controls** to use **Start**, **Stream token**, **Complete**, **Cancel**, **Error**, **Switch chat**, **Dry run**, and **Quiet generation**. With Letter arrival sound enabled, click **Start**, then **Complete** to hear one simulated successful arrival; repeat with **Error** or **Cancel** to check silence. **Send** also simulates a start event; the × button dismisses the notice. The **Appearance** checkbox previews the opt-in.
 5. Press Ctrl+C in PowerShell to stop the server.
 
-The preview uses simulated events and requires neither SillyTavern nor Ollama. Send only simulates the start event; it does not transmit or store input text. The server binds to the local computer only and serves a fixed list of preview files and optimized images.
+The preview uses simulated events and requires neither SillyTavern nor Ollama. Send only simulates the start event; it does not transmit or store input text. The server binds to the local computer only and serves a fixed list of preview files, optimized images, and the two supplied MP3s.
 
 WO-003 review screenshots at 375 × 812, 1024 × 768, 1366 × 768, and 1920 × 1080 are in `review/wo-003/`. The latest captures end in `-refined.png`. They are local review artifacts and are excluded from Git.
 
 ## Work-order records
 
-`docs/work-orders/` records the original requirements, later revisions, decisions, validation, and commit references for WO-001 through WO-003. Starting with WO-004, create its record before implementation and add the outcome after validation. WO-003 was approved and committed as `dd1e5be`.
+`docs/work-orders/` records the original requirements, later revisions, decisions, validation, and commit references for WO-001 through WO-004. WO-004 was approved after manual auditory and visual review; its implementation is commit `caa38ba`. Each later work order should be recorded before implementation and updated after validation.
 
 ## Tests
 
-Run `node --test tests/*.test.js` in this folder. The tests cover appearance opt-in and cleanup, generation events, first streamed token, manual dismiss, dry run, quiet generation, and listener cleanup. No dependencies need to be installed.
+Run `node --test tests/*.test.js` in this folder. The tests cover appearance opt-in and cleanup, generation events, first streamed token, manual dismiss, dry run, quiet generation, sound opt-in, volumes, fades, mute, playback failure, event gating, and listener cleanup. No dependencies need to be installed.
 
 ## Known limit in SillyTavern 1.20.1
 
