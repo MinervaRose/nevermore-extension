@@ -1,0 +1,25 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const files = new Map([
+    ['/', ['preview/index.html', 'text/html; charset=utf-8']],
+    ['/preview.js', ['preview/preview.js', 'text/javascript; charset=utf-8']],
+    ['/lifecycle.js', ['lifecycle.js', 'text/javascript; charset=utf-8']],
+    ['/style.css', ['style.css', 'text/css; charset=utf-8']],
+]);
+
+http.createServer((request, response) => {
+    const entry = files.get(request.url);
+    if (!entry) {
+        response.writeHead(404);
+        response.end();
+        return;
+    }
+    const [file, contentType] = entry;
+    response.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
+    fs.createReadStream(path.join(root, file)).pipe(response);
+}).listen(8765, '127.0.0.1', () => {
+    console.log('Nevermore preview: http://127.0.0.1:8765/');
+});
