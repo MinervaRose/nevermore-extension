@@ -2,11 +2,36 @@
 
 A small SillyTavern UI extension for literary correspondence. It does not read or store chat content, call a provider, or use a cloud service. There are no extension runtime dependencies or polling loops. Short-lived timers run only while fading optional ambience in or out.
 
-## Compatibility and placement
+## Compatibility and installation
 
-Developed against SillyTavern 1.20.1, commit `591f1ebe607ef8939317be695b4c6235b98ae4fc`. This folder is an independent Git repository at `public/scripts/extensions/third-party/Nevermore/` in a clean SillyTavern checkout. SillyTavern core is unchanged. To remove the extension, disable it in Manage Extensions, then remove this folder.
+Nevermore was developed against SillyTavern 1.20.1,
+commit `591f1ebe607ef8939317be695b4c6235b98ae4fc`,
+and successfully tested on Linux Mint XFCE with Ollama.
 
-For Linux installation, copy the `Nevermore` folder into `SillyTavern/public/scripts/extensions/third-party/` and restart or reload SillyTavern. No `npm install` is needed for the extension.
+Compatibility with other SillyTavern versions has not
+been formally verified.
+
+### Manual installation
+
+1. Download the Nevermore repository as a ZIP archive.
+2. Extract it and rename the extracted extension folder
+   to `Nevermore`, if necessary.
+3. Place the folder in
+   `SillyTavern/public/scripts/extensions/third-party/`.
+4. Ensure that `manifest.json` is directly inside the
+   Nevermore folder.
+5. Restart or reload SillyTavern.
+6. Open Extensions and enable the desired Nevermore options.
+
+No additional dependencies or `npm install` are required
+for the extension.
+
+Nevermore does not modify SillyTavern core or existing
+conversations. It provides the interface, not the underlying
+language model or inference service.
+
+To uninstall, disable Nevermore in Manage Extensions,
+then remove its folder.
 
 ## Files
 
@@ -53,11 +78,23 @@ SillyTavern 1.20.1 does not provide a public event that reliably distinguishes a
 
 The preview uses simulated events and requires neither SillyTavern nor Ollama. Send only simulates the start event; it does not transmit or store input text. The server binds to the local computer only and serves a fixed list of preview files, optimized images, and the two supplied MP3s.
 
-WO-003 review screenshots at 375 × 812, 1024 × 768, 1366 × 768, and 1920 × 1080 are in `review/wo-003/`. The latest captures end in `-refined.png`. They are local review artifacts and are excluded from Git.
-
 ## Work-order records
 
-`docs/work-orders/` records the original requirements, later revisions, decisions, validation, and commit references for WO-001 through WO-004. WO-004 was approved after manual auditory and visual review; its implementation is commit `caa38ba`. Each later work order should be recorded before implementation and updated after validation.
+Development followed an incremental, review-driven
+methodology:
+
+- WO-001 — Generation-aware correspondence indicator
+- WO-002 — Gothic visual identity
+- WO-003 — Immersive literary correspondence
+- WO-004 — Optional atmospheric soundscape
+- WO-005 — Deployment and live validation on Linux Mint
+
+The records in [docs/work-orders/](docs/work-orders/)
+preserve requirements, revisions, engineering decisions,
+validation results and known limitations.
+
+Each implementation was reviewed and approved before
+progressing to the next development stage.
 
 ## Tests
 
@@ -73,4 +110,18 @@ Run `node --test tests/*.test.js` in this folder. The tests cover appearance opt
 - [Official UI extension event reference](https://docs.sillytavern.app/for-contributors/writing-extensions/#listening-to-events)
 - Local target source: `public/script.js` and `public/scripts/events.js` at the commit above.
 
-License: MIT. See `LICENSE`.
+## License: MIT. See `LICENSE`.
+
+## Credits
+
+Nevermore was conceived and developed by MinervaRose
+in collaboration with ChatGPT and Codex, combining
+literary design, local AI experimentation and disciplined
+AI-assisted software development.
+
+The study background, raven emblem and audio assets
+were AI-generated specifically for this project.
+
+Inspired by the literary universe of Edgar Allan Poe.
+
+
