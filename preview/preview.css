@@ -1,0 +1,66 @@
+html {
+    background: #151219;
+}
+
+body {
+    box-sizing: border-box;
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    color: #E8DCC4;
+    background: #151219 url('/assets/nevermore-study.webp') center / contain no-repeat;
+    font: 1rem/1.45 Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+}
+
+main {
+    box-sizing: border-box;
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 1rem 1.35rem;
+    background: rgba(21, 18, 25, 0.91);
+    border: 1px solid #B89B5E88;
+    border-radius: 0.3rem;
+}
+
+h1 {
+    margin: 0;
+    color: #B89B5E;
+    font-size: 1.6rem;
+    font-weight: normal;
+    letter-spacing: 0.08em;
+}
+
+p {
+    margin: 0.65rem 0;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+button {
+    padding: 0.45rem 0.7rem;
+    color: #E8DCC4;
+    background: #481F2D;
+    border: 1px solid #B89B5E;
+    border-radius: 0.25rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #602a3c;
+}
+
+button:focus-visible {
+    outline: 2px solid #E8DCC4;
+    outline-offset: 2px;
+}
+
+#preview-state {
+    margin-bottom: 0;
+    color: #B89B5E;
+    font-size: 0.9rem;
+}

@@ -6,12 +6,15 @@ const root = path.resolve(__dirname, '..');
 const files = new Map([
     ['/', ['preview/index.html', 'text/html; charset=utf-8']],
     ['/preview.js', ['preview/preview.js', 'text/javascript; charset=utf-8']],
+    ['/preview.css', ['preview/preview.css', 'text/css; charset=utf-8']],
     ['/lifecycle.js', ['lifecycle.js', 'text/javascript; charset=utf-8']],
     ['/style.css', ['style.css', 'text/css; charset=utf-8']],
+    ['/assets/nevermore-study.webp', ['assets/nevermore-study.webp', 'image/webp']],
+    ['/assets/nevermore-raven-192.webp', ['assets/nevermore-raven-192.webp', 'image/webp']],
 ]);
 
 http.createServer((request, response) => {
-    const entry = files.get(request.url);
+    const entry = files.get(new URL(request.url, 'http://127.0.0.1:8765').pathname);
     if (!entry) {
         response.writeHead(404);
         response.end();

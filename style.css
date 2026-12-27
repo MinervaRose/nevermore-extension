@@ -10,23 +10,58 @@
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 0.8rem;
-    max-width: min(28rem, calc(100vw - 2rem));
-    padding: 0.8rem 1.1rem;
-    color: #eee5da;
-    background: #211d25;
-    border: 1px solid #756473;
-    border-radius: 0.35rem;
-    box-shadow: 0 0.5rem 1.6rem #0008;
-    font: 0.95rem/1.35 Georgia, serif;
+    gap: 1rem;
+    width: max-content;
+    max-width: min(29rem, calc(100vw - 2rem));
+    padding: 0.9rem 1.25rem;
+    color: #E8DCC4;
+    background: rgba(21, 18, 25, 0.94);
+    border: 1px solid #B89B5E;
+    border-radius: 0.3rem;
+    box-shadow: 0 0.4rem 1.2rem #15121999;
+    font: 1rem/1.35 Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
     pointer-events: none;
 }
 
 .nevermore-waiting__mark {
-    color: #c6a889;
-    font-size: 1.4rem;
+    flex: 0 0 4rem;
+    width: 4rem;
+    height: 4rem;
+    background: url('./assets/nevermore-raven-192.webp') center / contain no-repeat;
 }
 
 .nevermore-waiting__copy {
     display: grid;
+    gap: 0.25rem;
+    padding-left: 1rem;
+    border-left: 1px solid #B89B5E88;
+    letter-spacing: 0.02em;
+}
+
+.nevermore-waiting__copy span:first-child {
+    color: #E8DCC4;
+}
+
+.nevermore-waiting__copy span:last-child {
+    color: #B89B5E;
+    font-size: 0.9em;
+    font-style: italic;
+}
+
+@media (max-width: 420px) {
+    .nevermore-waiting {
+        gap: 0.6rem;
+        padding: 0.7rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .nevermore-waiting__mark {
+        flex-basis: 3rem;
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .nevermore-waiting__copy {
+        padding-left: 0.6rem;
+    }
 }

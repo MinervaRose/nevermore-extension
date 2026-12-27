@@ -5,19 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Nevermore preview</title>
     <link rel="stylesheet" href="../style.css">
-    <style>
-        body { margin: 0; min-height: 100vh; color: #eee5da; background: #17141b; font: 1rem/1.5 Georgia, serif; }
-        main { max-width: 42rem; margin: 4rem auto; padding: 1rem; }
-        h1 { font-weight: normal; }
-        .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-        button { padding: 0.6rem 0.9rem; color: #eee5da; background: #352c38; border: 1px solid #756473; border-radius: 0.25rem; cursor: pointer; }
-        button:focus-visible { outline: 2px solid #dec4a2; outline-offset: 3px; }
-        #preview-state { margin-top: 1.5rem; }
-    </style>
+    <link rel="stylesheet" href="./preview.css">
 </head>
 <body>
     <main>
-        <h1>Nevermore · WO-001 preview</h1>
+        <h1>Nevermore</h1>
         <p>Click a button to emit a simulated generation event.</p>
         <div class="controls">
             <button type="button" data-event="start">Start</button>
@@ -31,7 +23,7 @@
         <p id="preview-state" aria-live="polite">Idle</p>
     </main>
     <aside id="nevermore-waiting" class="nevermore-waiting" role="status" aria-live="polite" aria-atomic="true" hidden>
-        <span class="nevermore-waiting__mark" aria-hidden="true">✦</span>
+        <span class="nevermore-waiting__mark" aria-hidden="true"></span>
         <span class="nevermore-waiting__copy">
             <span>Your letter has crossed the threshold.</span>
             <span>Awaiting correspondence...</span>

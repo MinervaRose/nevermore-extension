@@ -24,6 +24,11 @@ const indicator = document.getElementById('nevermore-waiting');
 const state = document.getElementById('preview-state');
 connectIndicator(indicator, eventSource, eventTypes);
 
+if (new URLSearchParams(location.search).has('show')) {
+    eventSource.emit(eventTypes.GENERATION_AFTER_COMMANDS, 'normal', {}, false);
+    state.textContent = 'Start: indicator visible';
+}
+
 document.querySelector('.controls').addEventListener('click', (event) => {
     const action = event.target.closest('button')?.dataset.event;
     if (!action) return;
