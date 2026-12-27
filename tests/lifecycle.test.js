@@ -4,6 +4,7 @@ import { connectIndicator } from '../lifecycle.js';
 
 const eventTypes = {
     GENERATION_AFTER_COMMANDS: 'start',
+    STREAM_TOKEN_RECEIVED: 'stream',
     GENERATION_STOPPED: 'stop',
     GENERATION_ENDED: 'end',
     CHAT_CHANGED: 'chat',
@@ -43,6 +44,38 @@ test('stop and chat switch hide the indicator', () => {
     eventSource.emit('start', 'normal', {}, false);
     eventSource.emit('chat');
     assert.equal(indicator.hidden, true);
+});
+
+test('first streamed token hides the waiting indicator', () => {
+    const { indicator, eventSource } = setup();
+    eventSource.emit('start', 'normal', {}, false);
+    assert.equal(indicator.hidden, false);
+    eventSource.emit('stream');
+    assert.equal(indicator.hidden, true);
+});
+
+test('manual dismiss hides a stuck indicator without changing generation events', () => {
+    let dismissClick;
+    const button = {
+        addEventListener(_type, listener) { dismissClick = listener; },
+        removeEventListener(_type, listener) {
+            if (dismissClick === listener) dismissClick = undefined;
+        },
+    };
+    const indicator = { hidden: true, querySelector: () => button };
+    const handlers = new Map();
+    const source = {
+        on(event, listener) { handlers.set(event, listener); },
+        removeListener(event) { handlers.delete(event); },
+    };
+    const disconnect = connectIndicator(indicator, source, eventTypes);
+    handlers.get('start')('normal', {}, false);
+    dismissClick();
+    assert.equal(indicator.hidden, true);
+    handlers.get('start')('normal', {}, false);
+    assert.equal(indicator.hidden, false);
+    disconnect();
+    assert.equal(dismissClick, undefined);
 });
 
 test('dry runs and quiet generations do not show the indicator', () => {

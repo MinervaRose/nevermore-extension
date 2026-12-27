@@ -7,28 +7,59 @@
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="./preview.css">
 </head>
-<body>
-    <main>
-        <h1>Nevermore</h1>
-        <p>Click a button to emit a simulated generation event.</p>
-        <div class="controls">
-            <button type="button" data-event="start">Start</button>
-            <button type="button" data-event="complete">Complete</button>
-            <button type="button" data-event="cancel">Cancel</button>
-            <button type="button" data-event="error">Error</button>
-            <button type="button" data-event="chat">Switch chat</button>
-            <button type="button" data-event="dry">Dry run</button>
-            <button type="button" data-event="quiet">Quiet generation</button>
-        </div>
-        <p id="preview-state" aria-live="polite">Idle</p>
+<body class="nevermore-appearance">
+    <div id="bg1" aria-hidden="true"></div>
+    <main id="sheld">
+        <header class="preview-header">
+            <div class="preview-title-row">
+                <h1>Nevermore</h1>
+                <label><input id="preview-appearance" type="checkbox" checked> Appearance</label>
+            </div>
+            <details class="preview-tests">
+                <summary>Simulated generation controls</summary>
+                <div class="controls" aria-label="Simulated generation events">
+                    <button type="button" data-event="start">Start</button>
+                    <button type="button" data-event="stream">Stream token</button>
+                    <button type="button" data-event="complete">Complete</button>
+                    <button type="button" data-event="cancel">Cancel</button>
+                    <button type="button" data-event="error">Error</button>
+                    <button type="button" data-event="chat">Switch chat</button>
+                    <button type="button" data-event="dry">Dry run</button>
+                    <button type="button" data-event="quiet">Quiet generation</button>
+                </div>
+            </details>
+            <p id="preview-state" aria-live="polite">Idle</p>
+        </header>
+        <section id="chat" aria-label="Fictional correspondence">
+            <article class="mes" is_user="true" is_system="false"><div class="mes_block">
+                <div class="ch_name">Mara</div>
+                <div class="mes_text">I found a sealed letter beneath the study floorboards. Its wax bears a raven.</div>
+            </div></article>
+            <article class="mes" is_user="false" is_system="false"><div class="mes_block">
+                <div class="ch_name">The Archivist</div>
+                <div class="mes_text">Then the house has chosen to answer you. What name is written on the envelope?</div>
+            </div></article>
+            <article class="mes" is_user="true" is_system="false"><div class="mes_block">
+                <div class="ch_name">Mara</div>
+                <div class="mes_text">The ink has faded. I can make out only the word “return.”</div>
+            </div></article>
+        </section>
+        <aside id="nevermore-waiting" class="nevermore-waiting" role="status" aria-live="polite" aria-atomic="true" hidden>
+            <span class="nevermore-waiting__mark" aria-hidden="true"></span>
+            <span class="nevermore-waiting__copy" aria-hidden="true">
+                <span>Your letter has crossed the threshold.</span>
+                <span>Somewhere beyond the reach of clocks...</span>
+                <span>The candle still burns.</span>
+                <span>Awaiting correspondence...</span>
+            </span>
+            <span class="nevermore-sr-only">Awaiting correspondence...</span>
+            <button type="button" class="nevermore-waiting__dismiss" aria-label="Dismiss waiting indicator">×</button>
+        </aside>
+        <div id="form_sheld"><div id="send_form">
+            <textarea id="send_textarea" rows="2" aria-label="Message" placeholder="Write a letter..."></textarea>
+            <button type="button" id="preview-send">Send</button>
+        </div></div>
     </main>
-    <aside id="nevermore-waiting" class="nevermore-waiting" role="status" aria-live="polite" aria-atomic="true" hidden>
-        <span class="nevermore-waiting__mark" aria-hidden="true"></span>
-        <span class="nevermore-waiting__copy">
-            <span>Your letter has crossed the threshold.</span>
-            <span>Awaiting correspondence...</span>
-        </span>
-    </aside>
     <script type="module" src="./preview.js"></script>
 </body>
 </html>

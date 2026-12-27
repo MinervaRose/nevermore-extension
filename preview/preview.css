@@ -1,66 +1,73 @@
-html {
-    background: #151219;
-}
-
+* { box-sizing: border-box; }
+html { background: #151219; }
 body {
-    box-sizing: border-box;
-    min-height: 100vh;
     margin: 0;
-    padding: clamp(1rem, 3vw, 2rem);
+    padding: 1rem;
     color: #E8DCC4;
-    background: #151219 url('/assets/nevermore-study.webp') center / contain no-repeat;
     font: 1rem/1.45 Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
 }
-
-main {
-    box-sizing: border-box;
-    max-width: 34rem;
-    margin: 0 auto;
-    padding: 1rem 1.35rem;
-    background: rgba(21, 18, 25, 0.91);
-    border: 1px solid #B89B5E88;
-    border-radius: 0.3rem;
-}
-
-h1 {
-    margin: 0;
-    color: #B89B5E;
-    font-size: 1.6rem;
-    font-weight: normal;
-    letter-spacing: 0.08em;
-}
-
-p {
-    margin: 0.65rem 0;
-}
-
-.controls {
+#bg1 { position: fixed; inset: 0; z-index: -1; background: #151219; }
+#sheld {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
+    flex-direction: column;
+    width: clamp(25rem, 40vw, 56rem);
+    max-width: 100%;
+    height: calc(100dvh - 2rem);
+    margin: 0 auto;
+    overflow: hidden;
+    background: rgba(21, 18, 25, 0.15);
+    border: 1px solid #B89B5E88;
+    border-radius: 0.35rem;
 }
-
+.preview-header {
+    flex: 0 0 auto;
+    padding: 0.75rem 1rem 0.5rem;
+    background: rgba(21, 18, 25, 0.86);
+    border-bottom: 1px solid #B89B5E88;
+}
+.preview-title-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+h1 { margin: 0; color: #B89B5E; font-size: 1.5rem; font-weight: normal; letter-spacing: 0.06em; }
+label { white-space: nowrap; }
+.preview-tests { margin-top: 0.4rem; }
+.preview-tests summary { width: fit-content; color: #B89B5E; cursor: pointer; font-size: 0.85rem; }
+.preview-tests summary:focus-visible { outline: 2px solid #B89B5E; outline-offset: 2px; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
 button {
-    padding: 0.45rem 0.7rem;
+    padding: 0.3rem 0.55rem;
     color: #E8DCC4;
     background: #481F2D;
     border: 1px solid #B89B5E;
-    border-radius: 0.25rem;
+    border-radius: 0.2rem;
     font: inherit;
     cursor: pointer;
 }
-
-button:hover {
-    background: #602a3c;
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #B89B5E; outline-offset: 2px; }
+#preview-state { margin: 0.4rem 0 0; color: #B89B5E; font-size: 0.85rem; }
+#chat { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.8rem; min-height: 0; padding: 1rem; overflow-y: auto; background: rgba(21, 18, 25, 0.15); }
+.mes { max-width: 94%; }
+.mes[is_user="true"] { align-self: flex-end; }
+.mes[is_user="false"] { align-self: flex-start; }
+.mes_block { padding: 0.85rem 1rem 0.95rem; color: #E8DCC4; background: rgba(21, 18, 25, 0.88); border: 1px solid #B89B5E55; border-left: 3px solid #B89B5E; border-radius: 0.1rem; line-height: 1.6; }
+.mes[is_user="true"] .mes_block { background: rgba(72, 31, 45, 0.88); }
+.ch_name { color: #B89B5E; font-variant: small-caps; letter-spacing: 0.09em; border-bottom: 1px solid #B89B5E55; padding-bottom: 0.35rem; }
+.mes_text { padding-top: 0.4rem; line-height: 1.6; }
+#form_sheld { flex: 0 0 auto; }
+#send_form { display: flex; gap: 0.6rem; padding: 0.7rem; }
+#send_textarea {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem;
+    background: #151219;
+    border: 1px solid #B89B5E88;
+    border-radius: 0.2rem;
+    resize: vertical;
+    font: inherit;
 }
-
-button:focus-visible {
-    outline: 2px solid #E8DCC4;
-    outline-offset: 2px;
-}
-
-#preview-state {
-    margin-bottom: 0;
-    color: #B89B5E;
-    font-size: 0.9rem;
+#preview-send { align-self: center; }
+@media (max-width: 800px) {
+    body { padding: 0; }
+    #sheld { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+    .preview-header { padding: 0.5rem; }
+    #chat { padding: 0.5rem; }
+    .mes { max-width: 100%; }
 }

@@ -1,25 +1,65 @@
 import { connectIndicator } from './lifecycle.js';
 
 let disconnect = null;
+let toggle = null;
+const SETTINGS_KEY = 'nevermore';
+
+function setAppearance(enabled) {
+    document.body.classList.toggle('nevermore-appearance', enabled);
+}
 
 /** Installs the indicator once when SillyTavern activates the extension. */
 export async function onActivate() {
     if (disconnect) return;
 
-    const { eventSource, eventTypes, renderExtensionTemplateAsync } = SillyTavern.getContext();
-    const markup = await renderExtensionTemplateAsync('third-party/Nevermore', 'indicator');
+    const { eventSource, eventTypes, extensionSettings, renderExtensionTemplateAsync } = SillyTavern.getContext();
+    const [markup, settingsMarkup] = await Promise.all([
+        renderExtensionTemplateAsync('third-party/Nevermore', 'indicator'),
+        renderExtensionTemplateAsync('third-party/Nevermore', 'settings'),
+    ]);
     const container = document.createElement('div');
     container.innerHTML = markup;
     const indicator = container.firstElementChild;
     if (!indicator) throw new Error('Nevermore indicator template is empty');
 
-    document.body.append(indicator);
+    const chat = document.getElementById('chat');
+    if (!chat) throw new Error('Nevermore could not find the chat');
+    chat.after(indicator);
     disconnect = connectIndicator(indicator, eventSource, eventTypes);
+
+    document.getElementById('extensions_settings2')?.insertAdjacentHTML('beforeend', settingsMarkup);
+    toggle = document.getElementById('nevermore-appearance-toggle');
+    if (toggle) {
+        toggle.checked = extensionSettings[SETTINGS_KEY]?.appearanceEnabled === true;
+        setAppearance(toggle.checked);
+        toggle.addEventListener('change', onAppearanceChange);
+    }
+}
+
+function onAppearanceChange(event) {
+    const { extensionSettings, saveSettingsDebounced } = SillyTavern.getContext();
+    const enabled = event.currentTarget.checked;
+    extensionSettings[SETTINGS_KEY] = { ...extensionSettings[SETTINGS_KEY], appearanceEnabled: enabled };
+    setAppearance(enabled);
+    saveSettingsDebounced();
 }
 
 /** Removes the indicator and listeners when the extension is disabled. */
 export function onDisable() {
     disconnect?.();
     disconnect = null;
+    toggle?.removeEventListener('change', onAppearanceChange);
+    toggle = null;
+    setAppearance(false);
     document.getElementById('nevermore-waiting')?.remove();
+    document.getElementById('nevermore-settings')?.remove();
+}
+
+/** Removes the extension's saved appearance choice. */
+export function onClean() {
+    const { extensionSettings, saveSettingsDebounced } = SillyTavern.getContext();
+    delete extensionSettings[SETTINGS_KEY];
+    setAppearance(false);
+    if (toggle) toggle.checked = false;
+    saveSettingsDebounced();
 }

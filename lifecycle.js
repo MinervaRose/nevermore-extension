@@ -15,16 +15,20 @@ export function connectIndicator(indicator, eventSource, eventTypes) {
     };
     const listeners = [
         [eventTypes.GENERATION_AFTER_COMMANDS, show],
+        [eventTypes.STREAM_TOKEN_RECEIVED, hide],
         [eventTypes.GENERATION_STOPPED, hide],
         [eventTypes.GENERATION_ENDED, hide],
         [eventTypes.CHAT_CHANGED, hide],
     ];
+    const dismiss = indicator.querySelector?.('.nevermore-waiting__dismiss');
 
     hide();
     for (const [event, listener] of listeners) eventSource.on(event, listener);
+    dismiss?.addEventListener('click', hide);
 
     return () => {
         for (const [event, listener] of listeners) eventSource.removeListener(event, listener);
+        dismiss?.removeEventListener('click', hide);
         hide();
     };
 }
