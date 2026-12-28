@@ -8,6 +8,12 @@
 
 <p align="center">A lightweight, privacy-conscious UI extension for SillyTavern.</p>
 
+<p align="center">
+  <a href="https://github.com/MinervaRose/nevermore-extension/actions/workflows/tests.yml">
+    <img src="https://github.com/MinervaRose/nevermore-extension/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests">
+  </a>
+</p>
+
 ---
 
 Nevermore transforms the wait for an AI-generated reply into an atmospheric literary correspondence experience. Developed with local inference in mind, it combines a generation-aware waiting indicator, an optional Gothic visual identity, and an optional soundscape.
@@ -39,7 +45,7 @@ Nevermore was developed against **SillyTavern 1.20.1** (`591f1ebe607ef8939317be6
 
 ## Installation
 
-1. Download this repository as a ZIP archive from GitHub.
+1. Download the source ZIP archive from the [latest release](https://github.com/MinervaRose/nevermore-extension/releases/latest).
 2. Extract the archive and rename the extracted extension folder to `Nevermore`, if necessary.
 3. Place it in `SillyTavern/public/scripts/extensions/third-party/`.
 4. Check that `manifest.json` sits directly inside the `Nevermore` folder.
